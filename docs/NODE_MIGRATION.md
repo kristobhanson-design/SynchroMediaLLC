@@ -22,6 +22,13 @@ depends on:
   This also means the `GITHUB_TOKEN` Edge Function secret that was blocking
   Publish is no longer needed at all — the whole dependency is gone, not
   just unblocked.
+- Supabase outages don't blank the site. If Supabase can't be reached
+  (e.g. paused for inactivity), pages fall back to
+  `src/data/content-snapshot.json`, the last content read successfully,
+  and retry Supabase about once a minute until it's back. The snapshot is
+  refreshed before every build (`prebuild` → `scripts/snapshot-content.mjs`)
+  or by hand with `npm run snapshot`. Tested 2026-12-09 with a simulated
+  outage, both during a build and while the server was running.
 - `src/app/api/upload/route.ts` / `src/app/api/delete/route.ts` — replace
   `php/api/upload.php` / `delete.php`. Uses `sharp` instead of GD, and
   writes to a new Supabase Storage bucket (`project-images`, migration

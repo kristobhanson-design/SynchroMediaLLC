@@ -9,9 +9,9 @@ import Portfolio from "@/components/portfolio/Portfolio";
 import Contact from "@/components/contact/Contact";
 import { getSiteContent, getServices, getProjects } from "@/lib/content";
 
-// Async Server Component: runs at `next build` time only (static export —
-// see next.config.ts), reading from Supabase via the anon-role build-time
-// client (src/lib/supabase/server.ts). Every string below has a fallback
+// Async Server Component. Content comes from src/lib/content.ts: live
+// Supabase data cached until the next Publish, or the saved snapshot when
+// Supabase can't be reached (see that file's comment). Every string below has a fallback
 // for the same reason the admin's ContentEditor doesn't validate emptiness
 // server-side: a blank or missing site_content row shouldn't produce a
 // blank section on the live site.

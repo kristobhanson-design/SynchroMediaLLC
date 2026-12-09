@@ -1,0 +1,53 @@
+// Saves the public site's current Supabase content to
+// src/data/content-snapshot.json — the fallback src/lib/content.ts serves
+// when Supabase can't be reached (see that file's comment).
+//
+// Runs automatically before every build (package.json "prebuild"), and by
+// hand with `npm run snapshot`. It never fails the build: if Supabase is
+// down, or this Node version can't load the TypeScript query file, it keeps
+// the snapshot already committed and says so.
+//
+// Output has no timestamp on purpose, so the file only changes in git when
+// the site's content actually changed.
+
+import { writeFile, readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+
+const root = new URL("../", import.meta.url);
+const outFile = new URL("src/data/content-snapshot.json", root);
+
+function loadEnv() {
+  for (const name of [".env.local", ".env.production"]) {
+    const file = new URL(name, root);
+    if (existsSync(file)) process.loadEnvFile?.(file);
+  }
+}
+
+async function main() {
+  loadEnv();
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY not set");
+
+  const { createClient } = await import("@supabase/supabase-js");
+  const { fetchRawContent } = await import("../src/lib/content-queries.ts");
+
+  const client = createClient(url, key, { auth: { persistSession: false } });
+  const content = await fetchRawContent(client);
+
+  const json = `${JSON.stringify(content, null, 2)}\n`;
+  const previous = existsSync(outFile) ? await readFile(outFile, "utf8") : null;
+  if (json === previous) {
+    console.log("snapshot-content: snapshot already up to date");
+    return;
+  }
+  await writeFile(outFile, json);
+  console.log(
+    `snapshot-content: saved ${content.siteContent.length} text entries, ` +
+      `${content.services.length} services, ${content.projects.length} projects`,
+  );
+}
+
+main().catch((error) => {
+  console.warn(`snapshot-content: kept the existing snapshot (${error.message ?? error})`);
+});

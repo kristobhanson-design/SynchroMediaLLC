@@ -1,50 +1,69 @@
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 import { variantUrl } from "@/lib/images";
+import { fetchRawContent, type RawContent } from "@/lib/content-queries";
+import snapshot from "@/data/content-snapshot.json";
 
 /**
- * Server-side content fetchers — called from Server Components (page.tsx,
- * layout.tsx) at request time. See src/lib/supabase/server.ts: this is the
- * anon-role, unauthenticated client, so it only ever sees what the
- * public-read RLS policies allow (published projects, active services, all
- * of site_content — supabase/migrations/20260820163901_rls_policies.sql).
+ * Server-side content for the public site — called from Server Components
+ * (page.tsx, layout.tsx). Reads through the anon-role client
+ * (src/lib/supabase/server.ts), so it only sees what the public-read RLS
+ * policies allow (published projects, active services, all of site_content).
  *
- * Until 2026-09-12 the public site never called any of this at all — every
- * public component had its copy, services, and portfolio hardcoded from the
- * original build. See project-admin-panel memory.
+ * Caching: the live Supabase result is cached indefinitely under
+ * SITE_CONTENT_TAG, and src/app/api/revalidate/route.ts (the admin's
+ * Publish button) invalidates that tag so the next visitor gets fresh
+ * content. Without the cache every page view would be a Supabase round trip.
  *
- * Until 2026-10-14 this ran once per `next build` only (static export), so
- * an admin edit only went live after a full rebuild+redeploy — that's what
- * the old "Publish" button triggered. Now that there's a real Node server
- * (docs/NODE_MIGRATION.md), every one of these would otherwise be a fresh
- * Supabase round trip on every single page view, which is both slower and
- * needless — the content hasn't usually changed since the last visitor.
- * `unstable_cache` fixes that: each fetcher is cached indefinitely
- * (`revalidate: false`) under the shared `SITE_CONTENT_TAG`, and
- * src/app/api/revalidate/route.ts — the new Publish target — calls
- * `revalidateTag(SITE_CONTENT_TAG, { expire: 0 })` to force the *next*
- * request to hit Supabase again instead of serving stale cache. One tag
- * for all three tables, not one each, because the admin Dashboard's
- * publish-pending check (Dashboard.tsx's `latestUpdate`) already treats a
- * change to any of them as "needs a publish" — there's no UI distinction
- * to preserve by splitting the tag further.
+ * When Supabase can't be reached (it pauses free-tier projects after a
+ * stretch of inactivity — this happened on 2026-09-11 and 2026-10-14):
+ *   1. The failed fetch throws inside the cache, so the failure itself is
+ *      never cached. Before this, a failure was cached as empty content and
+ *      the public site stayed blank until the next Publish.
+ *   2. The page falls back to src/data/content-snapshot.json, the last
+ *      content successfully read from Supabase (refreshed by
+ *      scripts/snapshot-content.mjs before every build). Visitors see real
+ *      copy, services and portfolio instead of empty sections.
+ *   3. The snapshot is served through its own cache entry with a short
+ *      revalidate time, which Next.js applies to the whole page. So a page
+ *      rendered from the snapshot is regenerated about once a minute, and
+ *      the first regeneration after Supabase comes back switches the site
+ *      to live content again — no Publish or redeploy needed.
  */
 export const SITE_CONTENT_TAG = "site-content";
 
+/** How often a page rendered from the fallback snapshot retries Supabase. */
+const SNAPSHOT_RETRY_SECONDS = 60;
+
+const getLiveContent = unstable_cache(() => fetchRawContent(supabaseServer), ["site-content-live"], {
+  tags: [SITE_CONTENT_TAG],
+  revalidate: false,
+});
+
+const getSnapshotContent = unstable_cache(
+  async (): Promise<RawContent> => snapshot as RawContent,
+  ["site-content-snapshot"],
+  { tags: [SITE_CONTENT_TAG], revalidate: SNAPSHOT_RETRY_SECONDS },
+);
+
+// React's cache() so the layout (generateMetadata) and the page share one
+// lookup per render instead of each trying Supabase separately.
+const getRawContent = cache(async (): Promise<RawContent> => {
+  try {
+    return await getLiveContent();
+  } catch (error) {
+    console.error("Supabase unreachable; serving the fallback content snapshot", error);
+    return getSnapshotContent();
+  }
+});
+
 export type SiteContent = Record<string, string>;
 
-export const getSiteContent = unstable_cache(
-  async (): Promise<SiteContent> => {
-    const { data, error } = await supabaseServer.from("site_content").select("key, value");
-    if (error) {
-      console.error("getSiteContent failed", error);
-      return {};
-    }
-    return Object.fromEntries((data ?? []).map((row) => [row.key, row.value]));
-  },
-  ["site-content"],
-  { tags: [SITE_CONTENT_TAG], revalidate: false },
-);
+export async function getSiteContent(): Promise<SiteContent> {
+  const { siteContent } = await getRawContent();
+  return Object.fromEntries(siteContent.map((row) => [row.key, row.value]));
+}
 
 export interface ServiceItem {
   slug: string;
@@ -59,27 +78,20 @@ export interface Services {
   styles: ServiceItem[];
 }
 
-export const getServices = unstable_cache(
-  async (): Promise<Services> => {
-    const { data, error } = await supabaseServer
-      .from("services")
-      .select("slug, kind, name, audience, blurb, bullets")
-      .eq("is_active", true)
-      .order("kind")
-      .order("sort_order");
-    if (error) {
-      console.error("getServices failed", error);
-      return { packages: [], styles: [] };
-    }
-    const rows = (data ?? []) as (ServiceItem & { kind: "package" | "style" })[];
-    return {
-      packages: rows.filter((r) => r.kind === "package"),
-      styles: rows.filter((r) => r.kind === "style"),
-    };
-  },
-  ["services"],
-  { tags: [SITE_CONTENT_TAG], revalidate: false },
-);
+export async function getServices(): Promise<Services> {
+  const { services } = await getRawContent();
+  const toItem = ({ slug, name, audience, blurb, bullets }: ServiceItem): ServiceItem => ({
+    slug,
+    name,
+    audience,
+    blurb,
+    bullets,
+  });
+  return {
+    packages: services.filter((r) => r.kind === "package").map(toItem),
+    styles: services.filter((r) => r.kind === "style").map(toItem),
+  };
+}
 
 export interface ProjectImage {
   url: string;
@@ -96,12 +108,11 @@ export interface ProjectSummary {
   images: ProjectImage[];
 }
 
-// New admin uploads store an extension-less base (php/api/upload.php writes
-// "uploads/<project_id>/<uuid>", with variants alongside as "-<width>.webp").
-// The 9 projects seeded from the original hardcoded build predate that
-// convention and store the real, complete path instead — see the seed
-// migration's own comment on this. Both live in the same column, so this is
-// how the two are told apart at read time.
+// New admin uploads store an extension-less base ("uploads/<project_id>/<uuid>",
+// with variants alongside as "-<width>.webp"). The 9 projects seeded from the
+// original hardcoded build predate that convention and store the real,
+// complete path instead — see the seed migration's own comment on this. Both
+// live in the same column, so this is how the two are told apart at read time.
 function resolveImageUrl(storagePath: string, width: number): string {
   if (/\.(jpe?g|png|webp)$/i.test(storagePath)) {
     return `/${storagePath.replace(/^\/+/, "")}`;
@@ -109,49 +120,28 @@ function resolveImageUrl(storagePath: string, width: number): string {
   return variantUrl(storagePath, width);
 }
 
-export const getProjects = unstable_cache(
-  async (): Promise<ProjectSummary[]> => {
-    // The FK to disambiguate is spelled out explicitly: projects and
-    // project_images have two foreign keys between them (project_images ->
-    // projects via project_id, and projects -> project_images via
-    // cover_image_id), so PostgREST can't infer which one this embed means
-    // without help — a plain `project_images(...)` 500s with "more than one
-    // relationship was found" (confirmed at build time, not guessed).
-    const { data, error } = await supabaseServer
-      .from("projects")
-      .select(
-        "slug, title, category, location, is_featured, cover_image_id, project_images!project_images_project_id_fkey(id, storage_path, alt_text, sort_order)",
-      )
-      .eq("status", "published")
-      .order("sort_order");
-    if (error) {
-      console.error("getProjects failed", error);
-      return [];
-    }
+export async function getProjects(): Promise<ProjectSummary[]> {
+  const { projects } = await getRawContent();
 
-    return (data ?? []).map((row) => {
-      type RawImage = { id: string; storage_path: string; alt_text: string | null; sort_order: number };
-      const rawImages = (row.project_images as RawImage[]).slice().sort((a, b) => a.sort_order - b.sort_order);
+  return projects.map((row) => {
+    const rawImages = row.project_images.slice().sort((a, b) => a.sort_order - b.sort_order);
 
-      const images = rawImages.map((img) => ({
-        url: resolveImageUrl(img.storage_path, 1440),
-        alt: img.alt_text || row.title,
-      }));
+    const images = rawImages.map((img) => ({
+      url: resolveImageUrl(img.storage_path, 1440),
+      alt: img.alt_text || row.title,
+    }));
 
-      const coverIndex = rawImages.findIndex((img) => img.id === row.cover_image_id);
-      const coverUrl = images[coverIndex === -1 ? 0 : coverIndex]?.url ?? "";
+    const coverIndex = rawImages.findIndex((img) => img.id === row.cover_image_id);
+    const coverUrl = images[coverIndex === -1 ? 0 : coverIndex]?.url ?? "";
 
-      return {
-        slug: row.slug,
-        title: row.title,
-        category: row.category as ProjectSummary["category"],
-        location: row.location,
-        isFeatured: row.is_featured,
-        coverUrl,
-        images,
-      };
-    });
-  },
-  ["projects"],
-  { tags: [SITE_CONTENT_TAG], revalidate: false },
-);
+    return {
+      slug: row.slug,
+      title: row.title,
+      category: row.category as ProjectSummary["category"],
+      location: row.location,
+      isFeatured: row.is_featured,
+      coverUrl,
+      images,
+    };
+  });
+}
