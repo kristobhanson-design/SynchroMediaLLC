@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
-import { variantUrl } from "@/lib/images";
+import { resolveImageUrl } from "@/lib/images";
 import { fetchPublishedContent, type RawContent } from "@/lib/content-queries";
 import snapshot from "@/data/content-snapshot.json";
 
@@ -109,18 +109,6 @@ export interface ProjectSummary {
   isFeatured: boolean;
   coverUrl: string;
   images: ProjectImage[];
-}
-
-// New admin uploads store an extension-less base ("uploads/<project_id>/<uuid>",
-// with variants alongside as "-<width>.webp"). The 9 projects seeded from the
-// original hardcoded build predate that convention and store the real,
-// complete path instead — see the seed migration's own comment on this. Both
-// live in the same column, so this is how the two are told apart at read time.
-function resolveImageUrl(storagePath: string, width: number): string {
-  if (/\.(jpe?g|png|webp)$/i.test(storagePath)) {
-    return `/${storagePath.replace(/^\/+/, "")}`;
-  }
-  return variantUrl(storagePath, width);
 }
 
 export async function getProjects(): Promise<ProjectSummary[]> {

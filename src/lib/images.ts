@@ -51,3 +51,18 @@ export function variantUrl(storagePath: string, width: number): string {
   const base = storagePath.replace(/^\/+/, "");
   return storagePublicUrl(`${base}-${nearestVariant(width)}.webp`);
 }
+
+/**
+ * URL for any project_images.storage_path. Two kinds share that column:
+ * admin uploads store an extension-less base ("uploads/<project_id>/<uuid>",
+ * variants in Supabase Storage as "-<width>.webp"), while the 9 projects
+ * seeded from the original hardcoded build store a complete path to a file
+ * in public/ (see the seed migration's own comment). Used by the public site
+ * (src/lib/content.ts) and the admin's thumbnails (PortfolioManager.tsx).
+ */
+export function resolveImageUrl(storagePath: string, width: number): string {
+  if (/\.(jpe?g|png|webp)$/i.test(storagePath)) {
+    return `/${storagePath.replace(/^\/+/, "")}`;
+  }
+  return variantUrl(storagePath, width);
+}

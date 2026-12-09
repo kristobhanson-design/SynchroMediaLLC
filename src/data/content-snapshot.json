@@ -1,4 +1,389 @@
 {
+  "projects": [
+    {
+      "category": "dealership",
+      "cover_image_id": "90ce2fbb-be32-41cb-bbba-ef0a518ca59f",
+      "is_featured": false,
+      "location": "Metro Atlanta, GA · Full Shoot",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "90ce2fbb-be32-41cb-bbba-ef0a518ca59f",
+          "sort_order": 0,
+          "storage_path": "hero/370z/poster.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "f3d13c1f-7732-4c53-a09d-d5b2e417b1fe",
+          "sort_order": 1,
+          "storage_path": "hero/370z/f00.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "a2bda20a-b865-42f0-8a63-161c2bde0f5b",
+          "sort_order": 2,
+          "storage_path": "hero/370z/f01.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "588c3ee7-1ab6-4208-bd6f-1fcc7f1b7398",
+          "sort_order": 3,
+          "storage_path": "hero/370z/f02.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "720dfd70-4539-4adf-bb8d-97a2922350b9",
+          "sort_order": 4,
+          "storage_path": "hero/370z/f03.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "6b9badd6-3617-47ff-ad5f-f73237fbe66d",
+          "sort_order": 5,
+          "storage_path": "hero/370z/f04.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "eadaa594-3468-4add-bbf1-67ecbd9fbdb9",
+          "sort_order": 6,
+          "storage_path": "hero/370z/f05.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "23175fef-b688-442b-899d-6f884813efdf",
+          "sort_order": 7,
+          "storage_path": "hero/370z/f06.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "6ebb8462-eff9-406f-8245-8fd38e83c30c",
+          "sort_order": 8,
+          "storage_path": "hero/370z/f07.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "cbf1031c-05ef-4a5e-b47c-850151fb987e",
+          "sort_order": 9,
+          "storage_path": "hero/370z/f08.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "0c704ee4-7038-471d-81b8-2fee1170fbec",
+          "sort_order": 10,
+          "storage_path": "hero/370z/f09.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "363e9ad9-8c20-4a16-a8c1-f232e7921492",
+          "sort_order": 11,
+          "storage_path": "hero/370z/f10.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "23e0df94-a923-405b-84f3-e81aacc934b2",
+          "sort_order": 12,
+          "storage_path": "hero/370z/f11.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "a3e50f0d-6042-423f-b446-47ea3e1bc9aa",
+          "sort_order": 13,
+          "storage_path": "hero/370z/f12.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "df9ac725-47e2-4805-a58b-a49b39596c97",
+          "sort_order": 14,
+          "storage_path": "hero/370z/f13.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "6ad48a72-d179-4dd7-88af-db8e7c7579f2",
+          "sort_order": 15,
+          "storage_path": "hero/370z/f14.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "546e0319-2e72-4aad-8d6b-6b1be49ef0db",
+          "sort_order": 16,
+          "storage_path": "hero/370z/f15.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "c8df309e-0ff6-497c-a8f1-8538f8c8894f",
+          "sort_order": 17,
+          "storage_path": "hero/370z/f16.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "3f18141f-7882-493e-abaa-4cdc69b7a3e1",
+          "sort_order": 18,
+          "storage_path": "hero/370z/f17.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "f86a37e6-3bb2-4fea-ba11-9fa958034df9",
+          "sort_order": 19,
+          "storage_path": "hero/370z/f18.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "d811d0d6-36a1-4400-82be-0997e6c7149f",
+          "sort_order": 20,
+          "storage_path": "hero/370z/f19.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "3a4680c2-e13b-4964-a2c9-e817c78281f3",
+          "sort_order": 21,
+          "storage_path": "hero/370z/f20.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "9e3a0cb5-1ee3-49cc-b45b-03447d1dfb6b",
+          "sort_order": 22,
+          "storage_path": "hero/370z/f21.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "3ba62407-e9d3-47a3-a7a0-6fa91fadc072",
+          "sort_order": 23,
+          "storage_path": "hero/370z/f22.webp"
+        },
+        {
+          "alt_text": null,
+          "id": "b3b257db-46c7-4904-ba1c-c6bdf60050ab",
+          "sort_order": 24,
+          "storage_path": "hero/370z/f23.webp"
+        }
+      ],
+      "slug": "nissan-370z-40th-anniversary",
+      "title": "Nissan 370Z — 40th Anniversary Edition"
+    },
+    {
+      "category": "event",
+      "cover_image_id": "30495ee5-a3c6-4e8f-b8e3-e28e3ef6409a",
+      "is_featured": false,
+      "location": "Caffeine & Octane",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "30495ee5-a3c6-4e8f-b8e3-e28e3ef6409a",
+          "sort_order": 0,
+          "storage_path": "portfolio/mazda-rx7.jpg"
+        }
+      ],
+      "slug": "mazda-rx7-caffeine-octane",
+      "title": "Mazda RX-7"
+    },
+    {
+      "category": "event",
+      "cover_image_id": "78400a6e-8813-47c9-b51b-0ede33028347",
+      "is_featured": false,
+      "location": "Caffeine & Octane",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "78400a6e-8813-47c9-b51b-0ede33028347",
+          "sort_order": 0,
+          "storage_path": "portfolio/supra-pair.jpg"
+        }
+      ],
+      "slug": "toyota-gr-supra-pair-caffeine-octane",
+      "title": "Toyota GR Supra Pair"
+    },
+    {
+      "category": "event",
+      "cover_image_id": "1554845a-3068-4f9b-a1fa-7a74761f4f57",
+      "is_featured": false,
+      "location": "Motorsport Exhibition",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "1554845a-3068-4f9b-a1fa-7a74761f4f57",
+          "sort_order": 0,
+          "storage_path": "portfolio/stunt-truck-burnout.jpg"
+        }
+      ],
+      "slug": "stunt-truck-burnout-run",
+      "title": "Stunt Truck — Burnout Run"
+    },
+    {
+      "category": "event",
+      "cover_image_id": "0699e189-67ab-42d2-8c3f-5f8b3e257264",
+      "is_featured": false,
+      "location": "Mountain Run Car Meet",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "0699e189-67ab-42d2-8c3f-5f8b3e257264",
+          "sort_order": 0,
+          "storage_path": "portfolio/corvette-c8.jpg"
+        }
+      ],
+      "slug": "chevrolet-corvette-c8-mountain-run",
+      "title": "Chevrolet Corvette C8"
+    },
+    {
+      "category": "event",
+      "cover_image_id": "7a3ac7a2-c4d1-42db-a394-c1e5eb63ba8a",
+      "is_featured": false,
+      "location": "Mountain Run Car Meet",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "7a3ac7a2-c4d1-42db-a394-c1e5eb63ba8a",
+          "sort_order": 0,
+          "storage_path": "portfolio/240sx-widebody.jpg"
+        }
+      ],
+      "slug": "nissan-240sx-widebody-mountain-run",
+      "title": "Nissan 240SX — Widebody"
+    },
+    {
+      "category": "event",
+      "cover_image_id": "9feb4a48-4b76-4096-a49e-f6bcb502e47c",
+      "is_featured": false,
+      "location": "Mountain Run Car Meet",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "9feb4a48-4b76-4096-a49e-f6bcb502e47c",
+          "sort_order": 0,
+          "storage_path": "portfolio/bmw-m4.jpg"
+        }
+      ],
+      "slug": "bmw-m4-mountain-run",
+      "title": "BMW M4"
+    },
+    {
+      "category": "personal",
+      "cover_image_id": "dbd27396-6bc2-4e09-855b-1f785187a312",
+      "is_featured": false,
+      "location": "Private Commission · Atlanta, GA",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "dbd27396-6bc2-4e09-855b-1f785187a312",
+          "sort_order": 0,
+          "storage_path": "portfolio/camaro-ss-personal.jpg"
+        }
+      ],
+      "slug": "chevrolet-camaro-ss-personal",
+      "title": "Chevrolet Camaro SS"
+    },
+    {
+      "category": "personal",
+      "cover_image_id": "3624d8ff-6432-4e37-a8e4-2d619e28db32",
+      "is_featured": false,
+      "location": "Private Commission · Atlanta, GA",
+      "project_images": [
+        {
+          "alt_text": null,
+          "id": "3624d8ff-6432-4e37-a8e4-2d619e28db32",
+          "sort_order": 0,
+          "storage_path": "portfolio/camaro-ss-personal-rear.jpg"
+        }
+      ],
+      "slug": "chevrolet-camaro-ss-rear-personal",
+      "title": "Chevrolet Camaro SS — Rear"
+    }
+  ],
+  "services": [
+    {
+      "audience": "dealership",
+      "blurb": "Sell more cars faster. Quality matters to buyers — it shows professionalism and trustworthiness. Elevate your brand image and listing quality with professional images, or advertise with social media videos.",
+      "bullets": [
+        "Listing photos",
+        "Drone",
+        "Social Media"
+      ],
+      "kind": "package",
+      "name": "Dealership Lots",
+      "slug": "dealership-lots"
+    },
+    {
+      "audience": "personal",
+      "blurb": "Your car, your location. Golden hour, moody overcast, or clear skies. Whatever you imagine we can deliver. Personalized photos and videos for your car.",
+      "bullets": [
+        "Artistic detail",
+        "Cinematic video"
+      ],
+      "kind": "package",
+      "name": "Personal Shoots",
+      "slug": "personal-shoots"
+    },
+    {
+      "audience": "event",
+      "blurb": "From cars and coffee to afternoon cruises. Full coverage with drone, rollers, group and single pictures, etc. The best way to document your epic car meet.",
+      "bullets": [
+        "Drone",
+        "Social content"
+      ],
+      "kind": "package",
+      "name": "Event Coverage",
+      "slug": "event-coverage"
+    },
+    {
+      "audience": "advertising",
+      "blurb": "Photo and video built to sell your shop, not just the cars in it. For mechanics, paint and wrap shops, and detailers who want marketing that looks as good as the work does.",
+      "bullets": [
+        "Brand Photos",
+        "Promo Video"
+      ],
+      "kind": "package",
+      "name": "Shop & Brand Advertising",
+      "slug": "shop-brand-advertising"
+    },
+    {
+      "audience": null,
+      "blurb": "Clean, consistent shots formatted to sell cars faster online.",
+      "bullets": [],
+      "kind": "style",
+      "name": "Listing Photography",
+      "slug": "listing-photography"
+    },
+    {
+      "audience": null,
+      "blurb": "Close-in angles that show off what makes this car special.",
+      "bullets": [],
+      "kind": "style",
+      "name": "Artistic Detail Shots",
+      "slug": "artistic-detail-shots"
+    },
+    {
+      "audience": null,
+      "blurb": "Aerial footage that gives events and big lots real scale.",
+      "bullets": [],
+      "kind": "style",
+      "name": "Drone Coverage",
+      "slug": "drone-coverage"
+    },
+    {
+      "audience": null,
+      "blurb": "Upbeat short and long-form video built for Instagram, TikTok, and YouTube.",
+      "bullets": [],
+      "kind": "style",
+      "name": "Cinematic Social Content",
+      "slug": "cinematic-social-content"
+    },
+    {
+      "audience": null,
+      "blurb": "Scenic, artistic compositions that put the car in a setting worth stopping for.",
+      "bullets": [],
+      "kind": "style",
+      "name": "Beauty Shots",
+      "slug": "beauty-shots"
+    },
+    {
+      "audience": null,
+      "blurb": "Have something specific in mind? Tell us what you're picturing and we'll bring it to life.",
+      "bullets": [],
+      "kind": "style",
+      "name": "Other",
+      "slug": "other-style"
+    }
+  ],
   "siteContent": [
     {
       "key": "contact.body",
@@ -115,391 +500,6 @@
     {
       "key": "social.youtube_url",
       "value": "https://www.youtube.com/@SynchroMediaLLC"
-    }
-  ],
-  "services": [
-    {
-      "slug": "dealership-lots",
-      "kind": "package",
-      "name": "Dealership Lots",
-      "audience": "dealership",
-      "blurb": "Sell more cars faster. Quality matters to buyers — it shows professionalism and trustworthiness. Elevate your brand image and listing quality with professional images, or advertise with social media videos.",
-      "bullets": [
-        "Listing photos",
-        "Drone",
-        "Social Media"
-      ]
-    },
-    {
-      "slug": "personal-shoots",
-      "kind": "package",
-      "name": "Personal Shoots",
-      "audience": "personal",
-      "blurb": "Your car, your location. Golden hour, moody overcast, or clear skies. Whatever you imagine we can deliver. Personalized photos and videos for your car.",
-      "bullets": [
-        "Artistic detail",
-        "Cinematic video"
-      ]
-    },
-    {
-      "slug": "event-coverage",
-      "kind": "package",
-      "name": "Event Coverage",
-      "audience": "event",
-      "blurb": "From cars and coffee to afternoon cruises. Full coverage with drone, rollers, group and single pictures, etc. The best way to document your epic car meet.",
-      "bullets": [
-        "Drone",
-        "Social content"
-      ]
-    },
-    {
-      "slug": "shop-brand-advertising",
-      "kind": "package",
-      "name": "Shop & Brand Advertising",
-      "audience": "advertising",
-      "blurb": "Photo and video built to sell your shop, not just the cars in it. For mechanics, paint and wrap shops, and detailers who want marketing that looks as good as the work does.",
-      "bullets": [
-        "Brand Photos",
-        "Promo Video"
-      ]
-    },
-    {
-      "slug": "listing-photography",
-      "kind": "style",
-      "name": "Listing Photography",
-      "audience": null,
-      "blurb": "Clean, consistent shots formatted to sell cars faster online.",
-      "bullets": []
-    },
-    {
-      "slug": "artistic-detail-shots",
-      "kind": "style",
-      "name": "Artistic Detail Shots",
-      "audience": null,
-      "blurb": "Close-in angles that show off what makes this car special.",
-      "bullets": []
-    },
-    {
-      "slug": "drone-coverage",
-      "kind": "style",
-      "name": "Drone Coverage",
-      "audience": null,
-      "blurb": "Aerial footage that gives events and big lots real scale.",
-      "bullets": []
-    },
-    {
-      "slug": "cinematic-social-content",
-      "kind": "style",
-      "name": "Cinematic Social Content",
-      "audience": null,
-      "blurb": "Upbeat short and long-form video built for Instagram, TikTok, and YouTube.",
-      "bullets": []
-    },
-    {
-      "slug": "beauty-shots",
-      "kind": "style",
-      "name": "Beauty Shots",
-      "audience": null,
-      "blurb": "Scenic, artistic compositions that put the car in a setting worth stopping for.",
-      "bullets": []
-    },
-    {
-      "slug": "other-style",
-      "kind": "style",
-      "name": "Other",
-      "audience": null,
-      "blurb": "Have something specific in mind? Tell us what you're picturing and we'll bring it to life.",
-      "bullets": []
-    }
-  ],
-  "projects": [
-    {
-      "slug": "nissan-370z-40th-anniversary",
-      "title": "Nissan 370Z — 40th Anniversary Edition",
-      "category": "dealership",
-      "location": "Metro Atlanta, GA · Full Shoot",
-      "is_featured": false,
-      "cover_image_id": "90ce2fbb-be32-41cb-bbba-ef0a518ca59f",
-      "project_images": [
-        {
-          "id": "90ce2fbb-be32-41cb-bbba-ef0a518ca59f",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "hero/370z/poster.webp"
-        },
-        {
-          "id": "f3d13c1f-7732-4c53-a09d-d5b2e417b1fe",
-          "alt_text": null,
-          "sort_order": 1,
-          "storage_path": "hero/370z/f00.webp"
-        },
-        {
-          "id": "a2bda20a-b865-42f0-8a63-161c2bde0f5b",
-          "alt_text": null,
-          "sort_order": 2,
-          "storage_path": "hero/370z/f01.webp"
-        },
-        {
-          "id": "588c3ee7-1ab6-4208-bd6f-1fcc7f1b7398",
-          "alt_text": null,
-          "sort_order": 3,
-          "storage_path": "hero/370z/f02.webp"
-        },
-        {
-          "id": "720dfd70-4539-4adf-bb8d-97a2922350b9",
-          "alt_text": null,
-          "sort_order": 4,
-          "storage_path": "hero/370z/f03.webp"
-        },
-        {
-          "id": "6b9badd6-3617-47ff-ad5f-f73237fbe66d",
-          "alt_text": null,
-          "sort_order": 5,
-          "storage_path": "hero/370z/f04.webp"
-        },
-        {
-          "id": "eadaa594-3468-4add-bbf1-67ecbd9fbdb9",
-          "alt_text": null,
-          "sort_order": 6,
-          "storage_path": "hero/370z/f05.webp"
-        },
-        {
-          "id": "23175fef-b688-442b-899d-6f884813efdf",
-          "alt_text": null,
-          "sort_order": 7,
-          "storage_path": "hero/370z/f06.webp"
-        },
-        {
-          "id": "6ebb8462-eff9-406f-8245-8fd38e83c30c",
-          "alt_text": null,
-          "sort_order": 8,
-          "storage_path": "hero/370z/f07.webp"
-        },
-        {
-          "id": "cbf1031c-05ef-4a5e-b47c-850151fb987e",
-          "alt_text": null,
-          "sort_order": 9,
-          "storage_path": "hero/370z/f08.webp"
-        },
-        {
-          "id": "0c704ee4-7038-471d-81b8-2fee1170fbec",
-          "alt_text": null,
-          "sort_order": 10,
-          "storage_path": "hero/370z/f09.webp"
-        },
-        {
-          "id": "363e9ad9-8c20-4a16-a8c1-f232e7921492",
-          "alt_text": null,
-          "sort_order": 11,
-          "storage_path": "hero/370z/f10.webp"
-        },
-        {
-          "id": "23e0df94-a923-405b-84f3-e81aacc934b2",
-          "alt_text": null,
-          "sort_order": 12,
-          "storage_path": "hero/370z/f11.webp"
-        },
-        {
-          "id": "a3e50f0d-6042-423f-b446-47ea3e1bc9aa",
-          "alt_text": null,
-          "sort_order": 13,
-          "storage_path": "hero/370z/f12.webp"
-        },
-        {
-          "id": "df9ac725-47e2-4805-a58b-a49b39596c97",
-          "alt_text": null,
-          "sort_order": 14,
-          "storage_path": "hero/370z/f13.webp"
-        },
-        {
-          "id": "6ad48a72-d179-4dd7-88af-db8e7c7579f2",
-          "alt_text": null,
-          "sort_order": 15,
-          "storage_path": "hero/370z/f14.webp"
-        },
-        {
-          "id": "546e0319-2e72-4aad-8d6b-6b1be49ef0db",
-          "alt_text": null,
-          "sort_order": 16,
-          "storage_path": "hero/370z/f15.webp"
-        },
-        {
-          "id": "c8df309e-0ff6-497c-a8f1-8538f8c8894f",
-          "alt_text": null,
-          "sort_order": 17,
-          "storage_path": "hero/370z/f16.webp"
-        },
-        {
-          "id": "3f18141f-7882-493e-abaa-4cdc69b7a3e1",
-          "alt_text": null,
-          "sort_order": 18,
-          "storage_path": "hero/370z/f17.webp"
-        },
-        {
-          "id": "f86a37e6-3bb2-4fea-ba11-9fa958034df9",
-          "alt_text": null,
-          "sort_order": 19,
-          "storage_path": "hero/370z/f18.webp"
-        },
-        {
-          "id": "d811d0d6-36a1-4400-82be-0997e6c7149f",
-          "alt_text": null,
-          "sort_order": 20,
-          "storage_path": "hero/370z/f19.webp"
-        },
-        {
-          "id": "3a4680c2-e13b-4964-a2c9-e817c78281f3",
-          "alt_text": null,
-          "sort_order": 21,
-          "storage_path": "hero/370z/f20.webp"
-        },
-        {
-          "id": "9e3a0cb5-1ee3-49cc-b45b-03447d1dfb6b",
-          "alt_text": null,
-          "sort_order": 22,
-          "storage_path": "hero/370z/f21.webp"
-        },
-        {
-          "id": "3ba62407-e9d3-47a3-a7a0-6fa91fadc072",
-          "alt_text": null,
-          "sort_order": 23,
-          "storage_path": "hero/370z/f22.webp"
-        },
-        {
-          "id": "b3b257db-46c7-4904-ba1c-c6bdf60050ab",
-          "alt_text": null,
-          "sort_order": 24,
-          "storage_path": "hero/370z/f23.webp"
-        }
-      ]
-    },
-    {
-      "slug": "mazda-rx7-caffeine-octane",
-      "title": "Mazda RX-7",
-      "category": "event",
-      "location": "Caffeine & Octane",
-      "is_featured": false,
-      "cover_image_id": "30495ee5-a3c6-4e8f-b8e3-e28e3ef6409a",
-      "project_images": [
-        {
-          "id": "30495ee5-a3c6-4e8f-b8e3-e28e3ef6409a",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/mazda-rx7.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "toyota-gr-supra-pair-caffeine-octane",
-      "title": "Toyota GR Supra Pair",
-      "category": "event",
-      "location": "Caffeine & Octane",
-      "is_featured": false,
-      "cover_image_id": "78400a6e-8813-47c9-b51b-0ede33028347",
-      "project_images": [
-        {
-          "id": "78400a6e-8813-47c9-b51b-0ede33028347",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/supra-pair.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "stunt-truck-burnout-run",
-      "title": "Stunt Truck — Burnout Run",
-      "category": "event",
-      "location": "Motorsport Exhibition",
-      "is_featured": false,
-      "cover_image_id": "1554845a-3068-4f9b-a1fa-7a74761f4f57",
-      "project_images": [
-        {
-          "id": "1554845a-3068-4f9b-a1fa-7a74761f4f57",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/stunt-truck-burnout.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "chevrolet-corvette-c8-mountain-run",
-      "title": "Chevrolet Corvette C8",
-      "category": "event",
-      "location": "Mountain Run Car Meet",
-      "is_featured": false,
-      "cover_image_id": "0699e189-67ab-42d2-8c3f-5f8b3e257264",
-      "project_images": [
-        {
-          "id": "0699e189-67ab-42d2-8c3f-5f8b3e257264",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/corvette-c8.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "nissan-240sx-widebody-mountain-run",
-      "title": "Nissan 240SX — Widebody",
-      "category": "event",
-      "location": "Mountain Run Car Meet",
-      "is_featured": false,
-      "cover_image_id": "7a3ac7a2-c4d1-42db-a394-c1e5eb63ba8a",
-      "project_images": [
-        {
-          "id": "7a3ac7a2-c4d1-42db-a394-c1e5eb63ba8a",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/240sx-widebody.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "bmw-m4-mountain-run",
-      "title": "BMW M4",
-      "category": "event",
-      "location": "Mountain Run Car Meet",
-      "is_featured": false,
-      "cover_image_id": "9feb4a48-4b76-4096-a49e-f6bcb502e47c",
-      "project_images": [
-        {
-          "id": "9feb4a48-4b76-4096-a49e-f6bcb502e47c",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/bmw-m4.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "chevrolet-camaro-ss-personal",
-      "title": "Chevrolet Camaro SS",
-      "category": "personal",
-      "location": "Private Commission · Atlanta, GA",
-      "is_featured": false,
-      "cover_image_id": "dbd27396-6bc2-4e09-855b-1f785187a312",
-      "project_images": [
-        {
-          "id": "dbd27396-6bc2-4e09-855b-1f785187a312",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/camaro-ss-personal.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "chevrolet-camaro-ss-rear-personal",
-      "title": "Chevrolet Camaro SS — Rear",
-      "category": "personal",
-      "location": "Private Commission · Atlanta, GA",
-      "is_featured": false,
-      "cover_image_id": "3624d8ff-6432-4e37-a8e4-2d619e28db32",
-      "project_images": [
-        {
-          "id": "3624d8ff-6432-4e37-a8e4-2d619e28db32",
-          "alt_text": null,
-          "sort_order": 0,
-          "storage_path": "portfolio/camaro-ss-personal-rear.jpg"
-        }
-      ]
     }
   ]
 }

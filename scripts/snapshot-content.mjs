@@ -36,7 +36,13 @@ async function main() {
   const client = createClient(url, key, { auth: { persistSession: false } });
   const content = await fetchPublishedContent(client);
 
-  const json = `${JSON.stringify(content, null, 2)}\n`;
+  // Keys sorted so the file doesn't churn: Postgres jsonb (where the
+  // published copy lives) doesn't preserve key order.
+  const sortKeys = (_key, value) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
+      : value;
+  const json = `${JSON.stringify(content, sortKeys, 2)}\n`;
   const previous = existsSync(outFile) ? await readFile(outFile, "utf8") : null;
   if (json === previous) {
     console.log("snapshot-content: snapshot already up to date");

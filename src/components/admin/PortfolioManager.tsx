@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/browser";
+import { resolveImageUrl } from "@/lib/images";
 
 type Category = "dealership" | "personal" | "event";
 type Status = "draft" | "published";
@@ -53,10 +54,6 @@ function slugify(title: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-}
-
-function imageUrl(storagePath: string, width: number) {
-  return `/${storagePath}-${width}.webp`;
 }
 
 async function downsample(file: File): Promise<Blob> {
@@ -451,7 +448,7 @@ function ProjectEditor({
             .map((img) => (
               <div className="admin-image-thumb" key={img.id}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={imageUrl(img.storage_path, 400)} alt={img.alt_text ?? ""} />
+                <img src={resolveImageUrl(img.storage_path, 400)} alt={img.alt_text ?? ""} />
                 {local.cover_image_id === img.id && <span className="admin-cover-badge">Cover</span>}
                 <div className="admin-image-actions">
                   {local.cover_image_id !== img.id && (
