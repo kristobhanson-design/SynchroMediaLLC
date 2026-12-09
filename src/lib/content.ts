@@ -2,19 +2,25 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { supabaseServer } from "@/lib/supabase/server";
 import { variantUrl } from "@/lib/images";
-import { fetchRawContent, type RawContent } from "@/lib/content-queries";
+import { fetchPublishedContent, type RawContent } from "@/lib/content-queries";
 import snapshot from "@/data/content-snapshot.json";
 
 /**
  * Server-side content for the public site — called from Server Components
  * (page.tsx, layout.tsx). Reads through the anon-role client
- * (src/lib/supabase/server.ts), so it only sees what the public-read RLS
- * policies allow (published projects, active services, all of site_content).
+ * (src/lib/supabase/server.ts).
  *
- * Caching: the live Supabase result is cached indefinitely under
- * SITE_CONTENT_TAG, and src/app/api/revalidate/route.ts (the admin's
- * Publish button) invalidates that tag so the next visitor gets fresh
- * content. Without the cache every page view would be a Supabase round trip.
+ * What it reads: the copy of the content saved by the last Publish
+ * (site_meta.published_content — see fetchPublishedContent), not the live
+ * tables, so edits saved in the admin stay private until Publish.
+ *
+ * Caching: that copy is cached for CONTENT_REFRESH_SECONDS, and Next.js
+ * applies the same time to the whole page. So every server process picks up
+ * a new Publish within about a minute on its own. This replaced "cache
+ * forever until Publish invalidates the tag": that invalidation only reaches
+ * the one server process that handled the Publish request, and SiteGround
+ * may run several (found testing on 2026-12-09). Publish still invalidates
+ * SITE_CONTENT_TAG, which makes the process that handled it update at once.
  *
  * When Supabase can't be reached (it pauses free-tier projects after a
  * stretch of inactivity — this happened on 2026-09-11 and 2026-10-14):
@@ -22,29 +28,26 @@ import snapshot from "@/data/content-snapshot.json";
  *      never cached. Before this, a failure was cached as empty content and
  *      the public site stayed blank until the next Publish.
  *   2. The page falls back to src/data/content-snapshot.json, the last
- *      content successfully read from Supabase (refreshed by
+ *      published content successfully read from Supabase (refreshed by
  *      scripts/snapshot-content.mjs before every build). Visitors see real
  *      copy, services and portfolio instead of empty sections.
- *   3. The snapshot is served through its own cache entry with a short
- *      revalidate time, which Next.js applies to the whole page. So a page
- *      rendered from the snapshot is regenerated about once a minute, and
- *      the first regeneration after Supabase comes back switches the site
- *      to live content again — no Publish or redeploy needed.
+ *   3. The next refresh after Supabase comes back switches the site to live
+ *      content again — no Publish or redeploy needed.
  */
 export const SITE_CONTENT_TAG = "site-content";
 
-/** How often a page rendered from the fallback snapshot retries Supabase. */
-const SNAPSHOT_RETRY_SECONDS = 60;
+/** How often each server process re-reads the published content. */
+const CONTENT_REFRESH_SECONDS = 60;
 
-const getLiveContent = unstable_cache(() => fetchRawContent(supabaseServer), ["site-content-live"], {
+const getLiveContent = unstable_cache(() => fetchPublishedContent(supabaseServer), ["site-content-published"], {
   tags: [SITE_CONTENT_TAG],
-  revalidate: false,
+  revalidate: CONTENT_REFRESH_SECONDS,
 });
 
 const getSnapshotContent = unstable_cache(
   async (): Promise<RawContent> => snapshot as RawContent,
   ["site-content-snapshot"],
-  { tags: [SITE_CONTENT_TAG], revalidate: SNAPSHOT_RETRY_SECONDS },
+  { tags: [SITE_CONTENT_TAG], revalidate: CONTENT_REFRESH_SECONDS },
 );
 
 // React's cache() so the layout (generateMetadata) and the page share one

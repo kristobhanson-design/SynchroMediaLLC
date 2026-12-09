@@ -61,8 +61,8 @@ export default function ContentEditor() {
     <div className="admin-screen">
       <h1>Site Content</h1>
       <p className="admin-hint">
-        Changes here don&apos;t go live until you hit Publish on the Dashboard — the public site is
-        static and only rebuilds on publish.
+        Changes here don&apos;t go live until you hit Publish on the Dashboard. After publishing,
+        they appear on the site within about a minute.
       </p>
       {groups.map((group) => (
         <div className="admin-card" key={group}>

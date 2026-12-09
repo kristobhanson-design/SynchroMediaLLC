@@ -1,4 +1,5 @@
-// Saves the public site's current Supabase content to
+// Saves the public site's currently published content (the copy the last
+// Publish stored in Supabase — see fetchPublishedContent) to
 // src/data/content-snapshot.json — the fallback src/lib/content.ts serves
 // when Supabase can't be reached (see that file's comment).
 //
@@ -30,10 +31,10 @@ async function main() {
   if (!url || !key) throw new Error("NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY not set");
 
   const { createClient } = await import("@supabase/supabase-js");
-  const { fetchRawContent } = await import("../src/lib/content-queries.ts");
+  const { fetchPublishedContent } = await import("../src/lib/content-queries.ts");
 
   const client = createClient(url, key, { auth: { persistSession: false } });
-  const content = await fetchRawContent(client);
+  const content = await fetchPublishedContent(client);
 
   const json = `${JSON.stringify(content, null, 2)}\n`;
   const previous = existsSync(outFile) ? await readFile(outFile, "utf8") : null;

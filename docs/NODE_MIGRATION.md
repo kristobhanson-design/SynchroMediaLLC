@@ -15,10 +15,14 @@ depends on:
 
 - `next.config.ts` — `output: "export"` is gone. Security headers moved
   here from `php/.htaccess`.
-- `src/lib/content.ts` — content is now fetched at request time and cached
-  by tag (`unstable_cache`), instead of once at build time. `src/app/api/
-  revalidate/route.ts` is the new Publish target: it invalidates that tag,
-  which is a sub-second operation instead of the old rebuild-and-redeploy.
+- `src/lib/content.ts` — content is now fetched at request time instead of
+  once at build time. `src/app/api/revalidate/route.ts` is the new Publish
+  target: it copies the current content into `site_meta.published_content`
+  (migration `20261209000000`), and the site re-reads that copy about once
+  a minute. So a Publish shows up within about a minute instead of after a
+  multi-minute rebuild, and saved edits stay private until Publish.
+  (A first version invalidated an in-memory cache tag instead; testing on
+  SiteGround on 2026-12-09 showed that only reaches one server process.)
   This also means the `GITHUB_TOKEN` Edge Function secret that was blocking
   Publish is no longer needed at all — the whole dependency is gone, not
   just unblocked.
@@ -77,7 +81,7 @@ depends on:
 6. **Confirm it's live for real**, same bar as the original 2026-09-11
    deploy verification: homepage serves real Supabase content (not a
    fallback), a real admin login → edit → Publish round-trip reflects
-   within seconds, a real image upload survives a page reload.
+   within about a minute, a real image upload survives a page reload.
 
 ## Cleanup, once step 6 is confirmed (not before)
 

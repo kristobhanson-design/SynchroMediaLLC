@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
   // bare "/work" URL resolves, not whether a server exists.
   trailingSlash: true,
 
+  // Caps how long a cache in front of the site (SiteGround's proxy) may keep
+  // serving an old copy of a page while it fetches a new one. Pages refresh
+  // every 60s (src/lib/content.ts), so this makes the header
+  // "s-maxage=60, stale-while-revalidate=240" instead of the default ~1 year
+  // of allowed staleness, which let SiteGround's proxy hold a page long after
+  // a Publish (found testing on 2026-12-09).
+  expireTime: 300,
+
   images: {
     // Kept as a custom loader rather than switching to the built-in
     // optimizer: variants are still pre-generated at upload time (now by

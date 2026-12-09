@@ -1,16 +1,16 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
- * The three public-content queries, returning raw rows exactly as Supabase
- * sends them. Kept free of Next.js and "@/" imports (only a type import,
+ * The public-content queries, returning raw rows exactly as Supabase sends
+ * them. Kept free of Next.js and "@/" imports (only a type import,
  * which Node strips) so scripts/snapshot-content.mjs can run this same file
  * with plain `node` — the live site and the fallback snapshot can't drift
  * apart because they come from one set of queries.
  *
  * Throws on any failure instead of returning empty data. That matters:
- * src/lib/content.ts caches results indefinitely, and a cached "empty"
- * result from a paused Supabase project would blank the public site until
- * the next Publish. A thrown error is never cached.
+ * src/lib/content.ts caches results, and a cached "empty" result from a
+ * paused Supabase project would blank the public site. A thrown error is
+ * never cached.
  */
 
 export interface RawSiteContentRow {
@@ -98,4 +98,29 @@ export async function fetchRawContent(client: SupabaseClient): Promise<RawConten
     services: (services.data ?? []) as RawServiceRow[],
     projects: (projects.data ?? []) as unknown as RawProjectRow[],
   };
+}
+
+/**
+ * What the public site shows: the copy of the content saved by the last
+ * Publish (site_meta.published_content, written by
+ * src/app/api/revalidate/route.ts). Reading the copy instead of the tables
+ * is what keeps edits saved in the admin private until Publish.
+ *
+ * If nothing has been published since that column was added, falls back to
+ * the tables themselves so the site still shows real content.
+ */
+export async function fetchPublishedContent(client: SupabaseClient): Promise<RawContent> {
+  const { data, error } = await client
+    .from("site_meta")
+    .select("published_content")
+    .eq("id", 1)
+    .abortSignal(AbortSignal.timeout(QUERY_TIMEOUT_MS))
+    .single();
+  if (error) {
+    throw new Error(`Supabase query on site_meta failed: ${error.message}`);
+  }
+  if (data?.published_content) {
+    return data.published_content as RawContent;
+  }
+  return fetchRawContent(client);
 }

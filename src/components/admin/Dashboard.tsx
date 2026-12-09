@@ -73,7 +73,7 @@ export default function Dashboard() {
     }
 
     try {
-      const res = await fetch("/api/revalidate", {
+      const res = await fetch("/api/revalidate/", {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -101,7 +101,8 @@ export default function Dashboard() {
         {state === "clean" && (
           <p>
             <strong>Site is up to date.</strong>
-            {lastPublished && ` Last published ${new Date(lastPublished).toLocaleString()}.`}
+            {lastPublished && ` Last published ${new Date(lastPublished).toLocaleString()}.`} Published
+            changes appear on the site within about a minute.
           </p>
         )}
         {(state === "pending" || state === "publishing" || state === "error") && (
