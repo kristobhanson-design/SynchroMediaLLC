@@ -83,12 +83,19 @@ depends on:
    fallback), a real admin login → edit → Publish round-trip reflects
    within about a minute, a real image upload survives a page reload.
 
-## Cleanup, once step 6 is confirmed (not before)
+**Cut over 2026-12-09.** `synchromediallc.com` now points at the Node.js
+Project; the old static site moved to `old.synchromediallc.com`. The new
+DNS zone came with SiteGround mail records, which were replaced with the
+Microsoft 365 ones (MX, SPF, autodiscover). The original records are
+saved in `docs/dns-backup-2026-12-09.txt` (not committed).
 
-- Merge `siteground-node-migration` into `main`.
-- Delete `.github/workflows/deploy.yml` and the `SITEGROUND_*` GitHub
-  secrets — SiteGround's own GitHub connection (step 1) replaces it
-  entirely; nothing left needs rsync/SSH access to the old Apache host.
+## Cleanup
+
+- ~~Merge `siteground-node-migration` into `main`~~ — done 2026-12-09;
+  SiteGround now builds from `main`.
+- ~~Delete `.github/workflows/deploy.yml`~~ — done 2026-12-09.
+  Still to do: delete the `SITEGROUND_*` GitHub secrets (repo Settings →
+  Secrets and variables → Actions); nothing uses them any more.
 - Delete `php/` entirely (`api/upload.php`, `api/delete.php`,
   `api/_auth.php`, `.htaccess`, `uploads/.htaccess`) and
   `supabase/functions/publish/` (`supabase functions delete publish`,
